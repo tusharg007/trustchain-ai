@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #0b0b0b;
+  --color-panel: #191919;
+  --color-panel2: #222222;
+  --color-line: #303030;
+  --color-axis: #474747;
+  --color-ink: #efefef;
+  --color-muted: #9c9c9c;
+  --color-brass: #c9a24a;
+  --color-pros: #eb6263;
+  --color-def: #338ced;
+  --color-good: #0aac23;
+  --color-goodtext: #53c556;
+  --color-warn: #fbb315;
+  --color-crit: #dc3c3d;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: Inter, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #1a1712 0%, var(--color-page) 55%) fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.stamp {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  padding: 0.15em 0.6em;
+  transform: rotate(-6deg);
+  text-shadow: 0 0 18px color-mix(in srgb, currentColor 35%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 25%, transparent);
+}
+
+@keyframes slam {
+  0% { transform: rotate(-6deg) scale(2.4); opacity: 0; }
+  60% { transform: rotate(-6deg) scale(0.92); opacity: 1; }
+  100% { transform: rotate(-6deg) scale(1); }
+}
+.slam { animation: slam 0.55s cubic-bezier(.2,.9,.3,1.2) both; }
+
+@keyframes gavel {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-35deg); }
+  60% { transform: rotate(8deg); }
+}
+.gavel { display: inline-block; transform-origin: 80% 80%; animation: gavel 0.9s ease-in-out 2; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.45s ease-out both; }
+
+@keyframes spinClock { to { transform: rotate(-360deg); } }
+.spin-clock { animation: spinClock 0.8s linear infinite; }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #3a3a3a transparent; }
+
+.react-flow__attribution { display: none; }
