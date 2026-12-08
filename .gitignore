@@ -17,3 +17,7 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Submission build artifacts
+submission/_video_tmp/
+submission/TrustChain_AI_demo.mp4

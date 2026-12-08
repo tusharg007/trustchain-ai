@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>TrustChain AI · SNH'26 · SNH-AI-05</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  :root { --bg:#0b0b0b; --panel:#191919; --line:#303030; --ink:#efefef; --muted:#9c9c9c; --brass:#c9a24a;
+          --pros:#eb6263; --def:#338ced; --good:#0aac23; --warn:#fbb315; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#000; font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+  .slide { width:1600px; height:900px; position:relative; overflow:hidden; page-break-after: always;
+           background: radial-gradient(ellipse at top, #1a1712 0%, var(--bg) 60%); padding: 64px 80px; }
+  .kicker { font-size: 15px; letter-spacing: .28em; text-transform: uppercase; color: var(--brass); }
+  h1 { font: 800 54px/1.1 'Playfair Display', Georgia, serif; margin: 10px 0 24px; }
+  h2 { font: 600 28px 'Playfair Display', Georgia, serif; margin: 0 0 12px; }
+  p, li { font-size: 21px; line-height: 1.5; color: #dcdcdc; }
+  ul { margin: 0; padding-left: 24px; } li { margin: 4px 0; }
+  .muted { color: var(--muted); } .brass { color: var(--brass); } .mono { font-family: 'JetBrains Mono', monospace; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .grid3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: rgba(25,25,25,.92); border:1px solid var(--line); border-radius: 14px; padding: 22px 26px; }
+  .card h3 { margin:0 0 8px; font-size: 20px; color: var(--brass); font-weight: 600; }
+  .card p, .card li { font-size: 18px; }
+  .foot { position:absolute; bottom: 26px; left: 80px; right: 80px; display:flex; justify-content: space-between;
+          font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  .num { position:absolute; top: 60px; right: 80px; font: 800 64px 'Playfair Display', serif; color: rgba(201,162,74,.18); }
+  .shot { width:100%; border-radius: 12px; border:1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; color: #dcdcdc; }
+  td:first-child { color: var(--brass); width: 30%; font-weight: 600; }
+  .flow { display:flex; align-items:center; gap: 10px; flex-wrap: nowrap; }
+  .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 16px;
+          text-align:center; min-width: 120px; }
+  .node b { display:block; font-size: 17px; color: var(--ink); } .node span { font-size: 13px; color: var(--muted); }
+  .arrow { color: var(--brass); font-size: 24px; }
+  .stat { font: 800 46px 'Playfair Display', serif; color: var(--ink); } .statlbl { font-size: 15px; color: var(--muted); }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 15px; margin: 3px; color:#dcdcdc; }
+</style>
+</head>
+<body>
+
+<!-- 01 BASIC INFORMATION -->
+<section class="slide" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="kicker">01 · Basic information</div>
+  <div style="font-size:84px; margin-top:20px">⚖️</div>
+  <h1 style="font-size:92px; margin:10px 0 6px">Trust<span class="brass">Chain</span> AI</h1>
+  <p style="font-size:30px; color:var(--muted); margin:0">A self-auditing AI decision engine where every loan stands trial.</p>
+  <table style="margin-top:44px; width:900px; font-size:22px">
+    <tr><td>Full name</td><td>Tushar Ghosh</td></tr>
+    <tr><td>Track</td><td>Track 1 · Artificial Intelligence</td></tr>
+    <tr><td>Project ID</td><td class="mono">{{PROJECT_ID}}</td></tr>
+    <tr><td>Project title</td><td>TrustChain AI: Self-Auditing AI Decision Engine (SNH-AI-05)</td></tr>
+    <tr><td>Source code</td><td class="mono">github.com/tusharg007/trustchain-ai</td></tr>
+  </table>
+  <div class="foot"><span>SNH'26 · SpectoV National Hackathon</span><span>Build. Break. Innovate.</span></div>
+</section>
+
+<!-- 02 PROBLEM & CONTEXT -->
+<section class="slide">
+  <div class="num">02</div>
+  <div class="kicker">02 · Problem &amp; context</div>
+  <h1>“Decision: APPROVE”<br/>is not an answer.</h1>
+  <div class="grid2">
+    <div class="card">
+      <h3>Problem statement</h3>
+      <p>AI systems output verdicts without showing how trustworthy they are: which evidence was used, where it came from,
+        what conflicted, what was missing, which rules applied, and whether the system was right in hindsight.</p>
+      <h3 style="margin-top:18px">Mapped hackathon challenge</h3>
+      <p><b>SNH-AI-05 · TrustChain AI</b>: decision engine, evidence graph, confidence mechanism, audit trail,
+        outcome feedback, error attribution.</p>
+    </div>
+    <div class="card">
+      <h3>Target users / stakeholders</h3>
+      <ul>
+        <li>Credit officers at banks, NBFCs and micro-lenders</li>
+        <li>Risk, compliance and model-validation teams</li>
+        <li>Auditors and regulators who need a reproducible trail</li>
+        <li>Applicants, especially thin-file borrowers who deserve a reason, not a blind DENY</li>
+      </ul>
+      <h3 style="margin-top:18px">Why it matters</h3>
+      <p>Lending decisions are high-stakes and regulated. Unexplained, overconfident AI creates financial loss,
+        unfair rejections and compliance risk. Trust must be <i>earned from outcomes</i>, not assumed.</p>
+    </div>
+  </div>
+  <div class="foot"><span>TrustChain AI · Tushar Ghosh</span><span>Problem &amp; context</span></div>
+</section>
+
+<!-- 03 SOLUTION OVERVIEW -->
+<section class="slide">
+  <div class="num">03</div>
+  <div class="kicker">03 · Solution overview</div>
+  <h1>Every application goes on trial.</h1>
+  <div class="flow" style="margin-bottom:18px">
+    <div class="node"><b>Applicant record</b><span>UCI German Credit</span></div><div class="arrow">→</div>
+    <div class="node"><b>Evidence extractor</b><span>exhibits + provenance</span></div><div class="arrow">→</div>
+    <div class="node"><b>Conflict &amp; gap detector</b><span>cross-source · intuition</span></div><div class="arrow">→</div>
+    <div class="node" style="border-color:var(--pros)"><b style="color:var(--pros)">Prosecutor</b><span>argues DENY</span></div>
+    <div class="node" style="border-color:var(--def)"><b style="color:var(--def)">Defender</b><span>argues APPROVE</span></div><div class="arrow">→</div>
+    <div class="node" style="border-color:var(--brass)"><b class="brass">Judge</b><span>verdict + reasoning</span></div>
+  </div>
+  <div class="flow" style="margin-bottom:26px; padding-left:120px">
+    <div class="arrow">↳</div>
+    <div class="node"><b>Citation auditor</b><span>strip hallucinations</span></div><div class="arrow">→</div>
+    <div class="node"><b>Confidence engine</b><span>trust-weighted, calibrated</span></div><div class="arrow">→</div>
+    <div class="node"><b>Policy clerk</b><span>POL-01…06 overrides</span></div><div class="arrow">→</div>
+    <div class="node"><b>Decision trace</b><span>JSON · SHA-256</span></div><div class="arrow">→</div>
+    <div class="node" style="border-color:var(--brass)"><b class="brass">Time Machine</b><span>outcome → learning</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Key technologies</h3>
+      <div>
+        <span class="tag">Python 3.11</span><span class="tag">FastAPI</span><span class="tag">Pydantic v2</span><span class="tag">scikit-learn</span>
+        <span class="tag">pandas / NumPy</span><span class="tag">Google Gemini (google-genai)</span><span class="tag">SQLite</span>
+        <span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">Tailwind CSS 4</span><span class="tag">React Flow</span><span class="tag">Recharts</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Built during the hackathon</h3>
+      <ul>
+        <li>Full decision engine, multi-agent courtroom and offline fallback agents</li>
+        <li>Confidence engine, calibration, Beta trust learning and error attribution</li>
+        <li>"Courtroom Noir" web app: Docket, Courtroom, Evidence Board, Trace, Time Machine, Learning Lab</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>TrustChain AI · Tushar Ghosh</span><span>Solution architecture</span></div>
+</section>
+
+<!-- 04 TRACK-SPECIFIC: AI -->
+<section class="slide">
+  <div class="num">04</div>
+  <div class="kicker">04 · Track-specific guidance · AI</div>
+  <h1>Agents argue. Mathematics decides how sure to be.</h1>
+  <div class="grid3">
+    <div class="card">
+      <h3>AI approach</h3>
+      <p><b>Adversarial multi-agent LLM system</b> (Prosecutor, Defender, Judge) with JSON-schema structured output,
+        grounded in a <b>classical ML</b> actuarial prior and a <b>Bayesian</b> learning loop.</p>
+    </div>
+    <div class="card">
+      <h3>AI-powered components</h3>
+      <ul>
+        <li>LLM advocates and judge (Gemini) with mandatory citations</li>
+        <li>Logistic-regression prior: per-field log-odds become exhibit strength</li>
+        <li>Model-vs-intuition conflict detection (self-audit of the model)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Self-auditing &amp; learning</h3>
+      <ul>
+        <li>Citation auditor strips references to evidence that does not exist</li>
+        <li>Log-loss attribution updates a Beta(α,β) trust per source</li>
+        <li>Calibration + LLM <b>overconfidence index</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3>Confidence mechanism</h3>
+    <p class="mono" style="font-size:17px">p_repay = σ(base + Σ trust(source) · contribution)&nbsp;&nbsp;→&nbsp;&nbsp;confidence = 0.5 + (p_verdict − 0.5) · (1 − 0.35·conflict) · (1 − 0.30·missing) · (0.85 + 0.15·margin)&nbsp;&nbsp;→&nbsp;&nbsp;calibrated on outcomes</p>
+    <p class="muted" style="font-size:17px; margin:6px 0 0">Doubt pulls confidence toward a coin flip, never below it. Below 60% → REFER to a human (POL-05): a blind DENY is as harmful as a blind APPROVE.</p>
+  </div>
+  <div class="foot"><span>TrustChain AI · Tushar Ghosh</span><span>AI approach</span></div>
+</section>
+
+<!-- SCREEN: COURTROOM -->
+<section class="slide" style="padding:48px 80px">
+  <div class="kicker">The courtroom · case TC-0788</div>
+  <h2 style="margin:8px 0 18px">Exhibits with provenance · adversarial briefs with citations · verdict stamped, overridden by policy · doubt priced</h2>
+  <img class="shot" src="shots/02_courtroom_top.png" style="height:690px; object-fit:cover; object-position: top" />
+</section>
+
+<!-- SCREEN: EVIDENCE GRAPH -->
+<section class="slide" style="padding:48px 80px">
+  <div class="kicker">Evidence graph · audit trail</div>
+  <h2 style="margin:8px 0 18px">Sources → exhibits → credit dimensions → arguments → verdict, plus a tamper-evident JSON trace</h2>
+  <div class="grid2" style="grid-template-columns: 1.35fr 1fr; gap:22px">
+    <img class="shot" src="shots/05_evidence_board.png" style="height:680px; object-fit:cover; object-position: 50% 30%" />
+    <img class="shot" src="shots/06_trace.png" style="height:680px; object-fit:cover; object-position: 0% 70%" />
+  </div>
+</section>
+
+<!-- SCREEN: TIME MACHINE + LAB -->
+<section class="slide" style="padding:48px 80px">
+  <div class="kicker">Outcome feedback · error attribution · learning</div>
+  <h2 style="margin:8px 0 18px">The Time Machine unseals real outcomes; post-mortems blame sources; trust and calibration update</h2>
+  <div class="grid2" style="gap:22px">
+    <img class="shot" src="shots/08_postmortems.png" style="height:680px; object-fit:cover; object-position: 50% 30%" />
+    <img class="shot" src="shots/09_lab_top.png" style="height:680px; object-fit:cover; object-position: 0% 20%" />
+  </div>
+</section>
+
+<!-- 05 IMPACT & DEMO -->
+<section class="slide">
+  <div class="num">05</div>
+  <div class="kicker">05 · Impact &amp; demo summary</div>
+  <h1>Accountable decisions that get better with time.</h1>
+  <div class="grid3" style="margin-bottom:22px">
+    <div class="card"><div class="stat">83.7%</div><div class="statlbl">auto-decision accuracy on revealed outcomes (51 cases, epoch 1)</div></div>
+    <div class="card"><div class="stat">0.137</div><div class="statlbl">Brier score on P(repay) (0.25 = coin flip)</div></div>
+    <div class="card"><div class="stat">4 / 8</div><div class="statlbl">referrals where the auto-verdict would have been wrong: humans saved the call</div></div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h3>Expected impact</h3>
+      <ul><li>Faster, explainable credit decisions</li><li>Fewer blind rejections of thin-file borrowers</li><li>Audit-ready by construction</li></ul>
+    </div>
+    <div class="card">
+      <h3>Differentiators</h3>
+      <ul><li>Adversarial courtroom, not a single opaque model</li><li>Learns <i>which sources to trust</i> from real outcomes</li><li>Audits the LLM's own honesty (overconfidence index)</li><li>Fairness guard: protected attributes never reach the court</li></ul>
+    </div>
+    <div class="card">
+      <h3>What the jury should notice</h3>
+      <ol style="padding-left:22px; margin:0"><li>Citations light up exhibits</li><li>DENY → REFER by policy at low confidence</li><li>SHA-256 hash-verified trace</li><li>Time Machine: Bank Statement trust ▲4.5pt, self-declared form ▼2.7pt</li><li>Re-trial uses the learned trust</li></ol>
+    </div>
+  </div>
+  <div class="foot"><span>TrustChain AI · Tushar Ghosh</span><span>Impact &amp; demo</span></div>
+</section>
+
+<!-- AI CHECKLIST -->
+<section class="slide" style="padding:56px 80px">
+  <div class="kicker">AI track checklist</div>
+  <h1 style="font-size:44px; margin-bottom:16px">Under the hood</h1>
+  <div class="grid2" style="gap:24px">
+    <table>
+      <tr><td>Models used</td><td>Logistic regression (actuarial prior, C=0.5); LLM agents ×3 (Prosecutor, Defender, Judge); deterministic rule-based fallback agents</td></tr>
+      <tr><td>Model / provider</td><td>scikit-learn 1.9 · Google Gemini <span class="mono">gemini-2.5-flash</span> via google-genai (configurable, pluggable)</td></tr>
+      <tr><td>Dataset</td><td>UCI Statlog German Credit (CC BY 4.0): 1,000 loans, 700 history / 300 live docket; sex, age and nationality fields excluded</td></tr>
+      <tr><td>Fine-tuning</td><td>None. LLMs are prompted with JSON-schema output; learning happens in the trust and calibration layer</td></tr>
+      <tr><td>Training time</td><td>0.26 s on CPU (prior model) · 5-fold CV AUC 0.755</td></tr>
+    </table>
+    <table>
+      <tr><td>Token usage (est.)</td><td>Per case: advocate ≈1.1k in / ≈0.25k out (×2); judge ≈1.4k in / ≈0.3k out → ≈4.4k tokens. Clean file ≈3.8k; conflict-heavy file ≈5k (estimated at ~4 chars/token)</td></tr>
+      <tr><td>End-to-end latency</td><td>Offline court: 9 ms median, 10.7 ms p95 per decision (measured). Gemini path: three calls, with advocates run in parallel</td></tr>
+      <tr><td>GPU / memory</td><td>None, CPU only. Runs on a laptop</td></tr>
+      <tr><td>Embeddings / vector DB</td><td>Not used: evidence is structured and grounded, not retrieved</td></tr>
+      <tr><td>Agent pipeline</td><td>Extract → detect → parallel advocates → judge → citation audit → confidence → policy → hashed trace → outcome attribution → Beta trust update</td></tr>
+    </table>
+  </div>
+  <p class="muted" style="font-size:15px; margin-top:16px">Third-party disclosure: UCI German Credit dataset, Google Gemini API, FastAPI, scikit-learn, pandas, React, React Flow, Recharts, Tailwind CSS. The recorded demo runs on the offline agents.</p>
+</section>
+
+</body>
+</html>
